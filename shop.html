@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block title %}Shop Medicines & First Aid — MedCare India{% endblock %}
+{% block extra_head %}
+<style>
+    .shop-hero {
+        background:
+            linear-gradient(to right, rgba(44,36,56,0.88), rgba(74,66,96,0.85)),
+            url('https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1600&q=80&fit=crop') center/cover no-repeat;
+        padding: 48px 24px; color: white;
+    }
+
+    .shop-hero-inner {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .shop-hero h1 {
+        font-family: var(--font-heading); font-size: 40px;
+        margin-bottom: 8px;
+    }
+
+    .shop-hero p { color: rgba(255,255,255,0.65); }
+
+    .discount-flag {
+        background: linear-gradient(135deg,var(--rose),var(--rose-dark)); color: white;
+        padding: 16px 28px; border-radius: 12px; text-align: center;
+    }
+
+    .discount-flag strong {
+        font-family: var(--font-mono); font-size: 36px;
+        display: block;
+    }
+
+    .discount-flag span { font-size: 13px; opacity: 0.85; }
+
+    .shop-container {
+        max-width: 1200px; margin: 0 auto; padding: 40px 24px;
+    }
+
+    /* FILTERS */
+    .filters {
+        display: flex; gap: 10px; margin-bottom: 36px;
+        flex-wrap: wrap; align-items: center;
+    }
+
+    .filters span { font-weight: 600; color: var(--gray); font-size: 14px; }
+
+    .filter-btn {
+        padding: 8px 20px; border-radius: 24px;
+        border: 2px solid #E0D8D8; background: white;
+        font-family: var(--font-body); font-size: 14px; font-weight: 500;
+        cursor: pointer; text-decoration: none; color: var(--ink);
+        transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+        background: var(--rose); color: white; border-color: var(--rose-dark);
+        box-shadow: 0 3px 10px rgba(224,92,122,0.25);
+    }
+
+    /* PRODUCTS GRID */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+
+    .product-card {
+        background: white; border-radius: 16px;
+        padding: 22px; border: 1px solid rgba(224,92,122,0.08);
+        transition: all 0.3s; position: relative;
+        display: flex; flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(224,92,122,0.12);
+        border-color: rgba(224,92,122,0.2);
+    }
+
+    .badge-discount {
+        position: absolute; top: 14px; right: 14px;
+        background: linear-gradient(135deg,var(--rose),var(--rose-dark)); color: white;
+        padding: 4px 10px; border-radius: 6px;
+        font-size: 12px; font-weight: 700;
+    }
+
+    .badge-emergency {
+        position: absolute; top: 14px; left: 14px;
+        background: var(--ink); color: white;
+        padding: 3px 8px; border-radius: 6px;
+        font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+    }
+
+    .prod-img-wrap {
+        width: 100%; height: 160px;
+        border-radius: 10px; overflow: hidden;
+        margin-bottom: 14px; background: var(--light-gray);
+    }
+
+    .prod-img-wrap img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .prod-img-wrap img {
+        transform: scale(1.06);
+    }
+
+    .prod-category {
+        font-size: 11px; font-weight: 600;
+        color: var(--gray); text-transform: uppercase;
+        letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+
+    .prod-name {
+        font-family: var(--font-heading); font-size: 17px;
+        font-weight: 700; margin-bottom: 6px; color: var(--ink);
+    }
+
+    .prod-desc { font-size: 13px; color: var(--gray); line-height: 1.5; flex: 1; }
+
+    .prod-rating { font-size: 13px; color: var(--gold); margin-top: 10px; }
+
+    .prod-footer { margin-top: 16px; }
+
+    .price-row {
+        display: flex; align-items: center; gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .price-final {
+        font-family: var(--font-mono); font-size: 22px;
+        font-weight: 700; color: var(--ink);
+    }
+
+    .price-original {
+        font-size: 14px; color: var(--gray);
+        text-decoration: line-through;
+    }
+
+    .price-saved {
+        font-size: 12px; color: var(--sage-dark); font-weight: 600;
+    }
+
+    .add-cart-btn {
+        width: 100%; padding: 11px;
+        background: var(--ink); color: white;
+        border: none; border-radius: 10px;
+        font-family: var(--font-body); font-size: 14px; font-weight: 600;
+        cursor: pointer; transition: all 0.2s;
+    }
+
+    .add-cart-btn:hover { background: var(--rose); transform: scale(1.01); }
+    .add-cart-btn.added { background: var(--sage); }
+
+    /* SPECIAL OFFER BANNER */
+    .offer-banner {
+        background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+        border-radius: 16px; padding: 28px 32px;
+        margin-bottom: 36px; display: flex;
+        align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 20px;
+    }
+
+    .offer-banner h3 {
+        font-family: var(--font-heading); color: white; font-size: 24px;
+    }
+
+    .offer-banner p { color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+    .offer-code {
+        font-family: var(--font-mono); background: rgba(255,255,255,0.2);
+        color: white; padding: 12px 24px; border-radius: 10px;
+        font-size: 22px; font-weight: 700;
+        border: 2px dashed rgba(255,255,255,0.4);
+        letter-spacing: 2px;
+    }
+
+    @media (max-width: 1024px) {
+        .products-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+        .products-grid { grid-template-columns: 1fr; }
+        .shop-hero-inner { flex-direction: column; gap: 20px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="shop-hero">
+    <div class="shop-hero-inner">
+        <div>
+            <h1>🛒 Medical Shop</h1>
+            <p>Quality medicines, first aid, monitoring devices — all at emergency prices.</p>
+        </div>
+        <div class="discount-flag">
+            <strong>UP TO 40%</strong>
+            <span>OFF on Emergency Products</span>
+        </div>
+    </div>
+</div>
+
+<div class="shop-container">
+
+    <!-- OFFER BANNER -->
+    <div class="offer-banner">
+        <div>
+            <h3>🎁 Emergency Special Offer</h3>
+            <p>Use code below for extra 10% off on orders above ₹500 — emergency items only</p>
+        </div>
+        <div class="offer-code">CARE10</div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <span>Filter:</span>
+        <a href="/shop?category=all" class="filter-btn {% if category == 'all' %}active{% endif %}">All Products</a>
+        <a href="/shop?category=emergency" class="filter-btn {% if category == 'emergency' %}active{% endif %}">🆘 Emergency</a>
+        <a href="/shop?category=wound" class="filter-btn {% if category == 'wound' %}active{% endif %}">🩹 Wound Care</a>
+        <a href="/shop?category=medicine" class="filter-btn {% if category == 'medicine' %}active{% endif %}">💊 Medicines</a>
+        <a href="/shop?category=monitoring" class="filter-btn {% if category == 'monitoring' %}active{% endif %}">📊 Monitoring</a>
+        <a href="/shop?category=pain" class="filter-btn {% if category == 'pain' %}active{% endif %}">🧊 Pain Relief</a>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            {% if product.category == 'emergency' %}
+            <span class="badge-emergency">🆘 EMERGENCY</span>
+            {% endif %}
+            <span class="badge-discount">-{{ product.discount }}%</span>
+
+            <div class="prod-img-wrap">
+                <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+            </div>
+            <div class="prod-category">{{ product.category }}</div>
+            <div class="prod-name">{{ product.name }}</div>
+            <div class="prod-desc">{{ product.desc }}</div>
+            <div class="prod-rating">
+                ★★★★{% if product.rating >= 4.7 %}★{% else %}☆{% endif %}
+                {{ product.rating }} ({{ (product.stock * 3) | int }} reviews)
+            </div>
+
+            <div class="prod-footer">
+                <div class="price-row">
+                    <span class="price-final">₹{{ (product.price * (1 - product.discount/100)) | int }}</span>
+                    <span class="price-original">₹{{ product.price }}</span>
+                    <span class="price-saved">Save ₹{{ (product.price * product.discount/100) | int }}</span>
+                </div>
+                <button class="add-cart-btn" id="btn-{{ product.id }}" data-id="{{ product.id }}">
+                    🛒 Add to Cart
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.add-cart-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const productId = this.dataset.id;
+        addToCart(productId, this);
+    });
+});
+
+function addToCart(productId, btn) {
+    fetch(`/add_to_cart/${productId}`, {method: 'POST'})
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            btn.textContent = '✅ Added!';
+            btn.classList.add('added');
+            document.getElementById('cart-badge').textContent = data.cart_count;
+            setTimeout(() => {
+                btn.textContent = '🛒 Add to Cart';
+                btn.classList.remove('added');
+            }, 1500);
+        }
+    });
+}
+</script>
+{% endblock %}

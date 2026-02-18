@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block title %}Services — MedCare India{% endblock %}
+{% block extra_head %}
+<style>
+    .services-hero {
+        background:
+            linear-gradient(135deg, rgba(44,36,56,0.85) 0%, rgba(61,48,96,0.85) 100%),
+            url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600&q=80&fit=crop') center/cover no-repeat;
+        padding: 72px 24px; text-align: center;
+    }
+
+    .services-hero h1 {
+        font-family: var(--font-heading); font-size: 50px;
+        color: white; font-weight: 800; margin-bottom: 16px;
+    }
+
+    .services-hero p { color: rgba(255,255,255,0.65); font-size: 18px; }
+
+    .services-main {
+        max-width: 1200px; margin: 0 auto; padding: 60px 24px;
+    }
+
+    /* PRIMARY SERVICES */
+    .primary-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 24px; margin-bottom: 60px;
+    }
+
+    .service-big {
+        border-radius: 20px; padding: 40px;
+        position: relative; overflow: hidden;
+        min-height: 300px;
+    }
+
+    .service-big.ambulance { background: linear-gradient(135deg, var(--rose-dark), var(--rose) 70%, #C06090); }
+    .service-big.shop-s { background: linear-gradient(135deg, #3D3060, var(--lavender)); }
+
+    .service-big-icon { font-size: 56px; margin-bottom: 16px; display: block; }
+
+    .service-big h2 {
+        font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: white;
+        margin-bottom: 12px;
+    }
+
+    .service-big p { color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 24px; }
+
+    .service-big .btn { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .service-big .btn:hover { background: white; color: var(--ink); }
+
+    .service-features {
+        margin: 16px 0 24px;
+        list-style: none;
+    }
+
+    .service-features li {
+        color: rgba(255,255,255,0.8); font-size: 14px;
+        padding: 5px 0;
+    }
+
+    .service-features li::before { content: '✓  '; color: rgba(255,255,255,0.5); }
+
+    /* ALL SERVICES */
+    .all-services-title {
+        font-family: var(--font-heading); font-size: 38px;
+        margin-bottom: 32px;
+    }
+
+    .services-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .svc-card {
+        background: white; border-radius: 16px; padding: 28px;
+        border: 1px solid rgba(224,92,122,0.08);
+        transition: all 0.3s;
+    }
+
+    .svc-card:hover {
+        border-color: var(--rose);
+        box-shadow: 0 8px 30px rgba(224,92,122,0.1);
+        transform: translateY(-3px);
+    }
+
+    .svc-icon { font-size: 38px; margin-bottom: 16px; display: block; }
+    .svc-card h3 { font-family: var(--font-heading); font-size: 20px; margin-bottom: 8px; }
+    .svc-card p { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 16px; }
+
+    .svc-tag {
+        display: inline-block; padding: 4px 12px; border-radius: 20px;
+        font-size: 12px; font-weight: 600;
+    }
+
+    .svc-tag.free { background: rgba(0,168,107,0.1); color: var(--sage); }
+    .svc-tag.paid { background: rgba(224,92,122,0.1); color: var(--rose); }
+    .svc-tag.premium { background: rgba(212,160,23,0.1); color: var(--gold); }
+
+    /* PLANS */
+    .plans-section {
+        padding: 60px 24px;
+        background:
+            linear-gradient(rgba(237,233,240,0.95), rgba(237,233,240,0.95)),
+            url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=1400&q=70&fit=crop') center/cover fixed;
+    }
+
+    .plans-inner { max-width: 1200px; margin: 0 auto; }
+
+    .plans-header { text-align: center; margin-bottom: 40px; }
+
+    .plans-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .plan-card {
+        background: white; border-radius: 20px; padding: 36px;
+        border: 2px solid transparent; transition: all 0.3s; text-align: center;
+    }
+
+    .plan-card.featured {
+        border-color: var(--rose);
+        box-shadow: 0 8px 40px rgba(224,92,122,0.15);
+        transform: scale(1.03);
+    }
+
+    .plan-card.featured .plan-name { color: var(--rose-dark); }
+
+    .plan-badge {
+        background: linear-gradient(135deg,var(--rose),var(--lavender)); color: white;
+        padding: 4px 16px; border-radius: 20px;
+        font-size: 12px; font-weight: 700;
+        display: inline-block; margin-bottom: 16px;
+    }
+
+    .plan-name { font-family: var(--font-heading); font-size: 24px; margin-bottom: 8px; }
+
+    .plan-price {
+        font-family: var(--font-mono); font-size: 40px; font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .plan-period { color: var(--gray); font-size: 13px; margin-bottom: 24px; }
+
+    .plan-features { list-style: none; text-align: left; margin-bottom: 28px; }
+
+    .plan-features li {
+        padding: 8px 0; border-bottom: 1px solid var(--light-gray);
+        font-size: 14px; display: flex; gap: 10px;
+    }
+
+    .plan-features li:last-child { border: none; }
+    .plan-features .check { color: var(--sage-dark); font-weight: 700; }
+    .plan-features .cross { color: #ccc; }
+
+    @media (max-width: 768px) {
+        .primary-grid { grid-template-columns: 1fr; }
+        .services-grid { grid-template-columns: 1fr; }
+        .plans-grid { grid-template-columns: 1fr; }
+        .services-hero h1 { font-size: 32px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="services-hero">
+    <h1>Our Services</h1>
+    <p>Comprehensive healthcare solutions designed for India's needs — from emergency response to everyday wellness.</p>
+</div>
+
+<div class="services-main">
+
+    <!-- PRIMARY SERVICES -->
+    <div class="primary-grid">
+        <div class="service-big ambulance">
+            <span class="service-big-icon">🚑</span>
+            <h2>Emergency Ambulance</h2>
+            <p>Immediate ambulance dispatch within minutes. Our trained paramedics with ALS/BLS equipment available 24/7.</p>
+            <ul class="service-features">
+                <li>GPS-tracked ambulances</li>
+                <li>Trained paramedics on board</li>
+                <li>ICU-equipped vehicles available</li>
+                <li>Oxygen, defibrillator on board</li>
+            </ul>
+            <a href="/emergency" class="btn">🚨 Request Now</a>
+        </div>
+        <div class="service-big shop-s">
+            <span class="service-big-icon">🛒</span>
+            <h2>Medicine & Products Shop</h2>
+            <p>Order certified medicines, first aid kits, and health monitoring devices at emergency-special discounts.</p>
+            <ul class="service-features">
+                <li>Up to 40% off on emergency items</li>
+                <li>2-hour express delivery</li>
+                <li>CDSCO certified products only</li>
+                <li>Automatic discounts at checkout</li>
+            </ul>
+            <a href="/shop" class="btn">🛍️ Shop Now</a>
+        </div>
+    </div>
+
+    <!-- ALL SERVICES -->
+    <div class="all-services-title">All <span style="color:var(--rose)">Services</span></div>
+    <div class="services-grid">
+        <div class="svc-card">
+            <span class="svc-icon">📹</span>
+            <h3>Video Consultation</h3>
+            <p>Consult certified Indian doctors from home via video call. Prescriptions delivered digitally.</p>
+            <span class="svc-tag free">First Consult Free</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">🏠</span>
+            <h3>Home Healthcare</h3>
+            <p>Trained nurses and healthcare workers visit your home for post-surgery care, IV therapy, wound dressing.</p>
+            <span class="svc-tag paid">From ₹499</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">🧪</span>
+            <h3>Lab Tests @ Home</h3>
+            <p>Blood, urine, and diagnostic tests collected from your doorstep. Reports in 24 hours.</p>
+            <span class="svc-tag paid">From ₹199</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">💊</span>
+            <h3>Chronic Disease Management</h3>
+            <p>Scheduled delivery of monthly medicines for diabetes, hypertension, thyroid with 15% recurring discount.</p>
+            <span class="svc-tag premium">Premium</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">🧠</span>
+            <h3>Mental Health Support</h3>
+            <p>Connect with licensed therapists and counselors. Anonymous, confidential, and affordable sessions.</p>
+            <span class="svc-tag free">Free Assessment</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">📋</span>
+            <h3>Health Records Vault</h3>
+            <p>Store, access, and share your medical history, prescriptions, and reports securely from anywhere.</p>
+            <span class="svc-tag free">Free</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">🎓</span>
+            <h3>First Aid Training</h3>
+            <p>Online CPR, BLS, and first aid certification courses recognized by Indian Red Cross Society.</p>
+            <span class="svc-tag paid">₹999 Course</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">👶</span>
+            <h3>Maternity Care</h3>
+            <p>Prenatal checkups, emergency maternity transport (102), baby essentials delivery.</p>
+            <span class="svc-tag premium">Maternity Plan</span>
+        </div>
+        <div class="svc-card">
+            <span class="svc-icon">🏥</span>
+            <h3>Hospital Booking</h3>
+            <p>Find and book beds at empanelled hospitals. Cashless admission with MedCare insurance partners.</p>
+            <span class="svc-tag free">Free Booking</span>
+        </div>
+    </div>
+</div>
+
+<!-- PLANS -->
+<section class="plans-section">
+    <div class="plans-inner">
+        <div class="plans-header">
+            <div class="section-title">Choose Your <span>Health Plan</span></div>
+            <p class="section-sub">Affordable plans for individuals, families, and seniors.</p>
+        </div>
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-name">Basic</div>
+                <div class="plan-price">Free</div>
+                <div class="plan-period">Forever free</div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Emergency ambulance access</li>
+                    <li><span class="check">✓</span> Shop medicines & first aid</li>
+                    <li><span class="check">✓</span> Emergency number directory</li>
+                    <li><span class="cross">✗</span> Priority ambulance dispatch</li>
+                    <li><span class="cross">✗</span> Free doctor consultation</li>
+                    <li><span class="cross">✗</span> Discounts on medicines</li>
+                </ul>
+                <a href="/signup" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started Free</a>
+            </div>
+
+            <div class="plan-card featured">
+                <div class="plan-badge">Most Popular</div>
+                <div class="plan-name">MedCare Plus</div>
+                <div class="plan-price">₹299</div>
+                <div class="plan-period">per month · billed monthly</div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Everything in Basic</li>
+                    <li><span class="check">✓</span> Priority ambulance dispatch</li>
+                    <li><span class="check">✓</span> 2 free doctor consultations/mo</li>
+                    <li><span class="check">✓</span> 20% off on all medicines</li>
+                    <li><span class="check">✓</span> Free lab test (1/month)</li>
+                    <li><span class="check">✓</span> 24/7 nurse helpline</li>
+                </ul>
+                <a href="/signup" class="btn btn-rose" style="width:100%; justify-content:center;">Start Plus Plan</a>
+            </div>
+
+            <div class="plan-card">
+                <div class="plan-name">Family Shield</div>
+                <div class="plan-price">₹599</div>
+                <div class="plan-period">per month · up to 5 members</div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Everything in Plus</li>
+                    <li><span class="check">✓</span> 5 family members covered</li>
+                    <li><span class="check">✓</span> 30% off on all medicines</li>
+                    <li><span class="check">✓</span> ICU ambulance priority</li>
+                    <li><span class="check">✓</span> Unlimited consultations</li>
+                    <li><span class="check">✓</span> Health records for family</li>
+                </ul>
+                <a href="/signup" class="btn btn-dark" style="width:100%; justify-content:center;">Get Family Plan</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MedCare India — Emergency & Healthcare{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose:        #E05C7A;
+            --rose-dark:   #C0445E;
+            --rose-light:  #F28FA5;
+            --rose-mist:   #FDEEF2;
+            --sage:        #6BAA8E;
+            --sage-dark:   #4D8A6E;
+            --sage-light:  #A8D5C2;
+            --sage-mist:   #EEF8F4;
+            --lavender:    #8B7EC8;
+            --lav-mist:    #F0EEFF;
+            --sky:         #5BAFD6;
+            --cream:       #FAF8F5;
+            --parchment:   #F5EFE8;
+            --white:       #FFFFFF;
+            --ink:         #2C2438;
+            --ink-soft:    #4A4260;
+            --gray:        #8A8499;
+            --light-gray:  #EDE9F0;
+            --gold:        #C9943A;
+            --shadow-rose: 0 4px 24px rgba(224,92,122,0.15);
+            --shadow-sage: 0 4px 24px rgba(107,170,142,0.18);
+            --shadow-soft: 0 4px 24px rgba(44,36,56,0.08);
+            --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-body:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+        }
+
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        html {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-weight: 700;
+        }
+
+        input, textarea, select, button {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        nav {
+            background: rgba(250,248,245,0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(224,92,122,0.15);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 20px rgba(44,36,56,0.05);
+        }
+
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 0 28px; height: 66px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+        .logo-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(224,92,122,0.3);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 24px; font-weight: 700;
+            color: var(--ink); letter-spacing: 0.2px;
+        }
+
+        .logo-text span { color: var(--rose); }
+
+        .nav-links { display: flex; align-items: center; gap: 2px; }
+
+        .nav-links a {
+            font-size: 14px; font-weight: 600;
+            color: var(--ink-soft); text-decoration: none;
+            padding: 8px 14px; border-radius: 10px;
+            transition: all 0.2s; letter-spacing: 0.1px;
+        }
+
+        .nav-links a:hover { background: var(--rose-mist); color: var(--rose); }
+
+        .nav-emergency {
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark)) !important;
+            color: white !important; font-weight: 700 !important;
+            box-shadow: 0 3px 12px rgba(224,92,122,0.35) !important;
+            animation: pulse-nav 2.5s infinite;
+        }
+
+        @keyframes pulse-nav {
+            0%,100% { box-shadow: 0 3px 12px rgba(224,92,122,0.35); }
+            50%      { box-shadow: 0 3px 22px rgba(224,92,122,0.6); }
+        }
+
+        .nav-emergency:hover { background: linear-gradient(135deg,var(--rose-dark),#A03050) !important; transform: translateY(-1px); }
+
+        .nav-cart { background: var(--ink) !important; color: white !important; position: relative; }
+        .nav-cart:hover { background: var(--ink-soft) !important; }
+
+        .cart-badge {
+            position: absolute; top: -5px; right: -5px;
+            background: var(--rose); color: white;
+            width: 18px; height: 18px; border-radius: 50%;
+            font-size: 10px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .flash-container { position: fixed; top: 80px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; }
+
+        .flash {
+            padding: 13px 22px; border-radius: 12px;
+            font-weight: 600; font-size: 14px;
+            box-shadow: var(--shadow-soft);
+            animation: slideIn 0.35s cubic-bezier(.22,.68,0,1.2);
+            max-width: 330px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(110%) scale(0.9); opacity: 0; }
+            to   { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .flash.success { background: var(--sage); color: white; }
+        .flash.error   { background: var(--rose); color: white; }
+
+        footer {
+            background: var(--ink); color: rgba(255,255,255,0.6);
+            padding: 52px 24px 24px; margin-top: 80px;
+        }
+
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 44px; padding-bottom: 44px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-brand .logo-text { color: white; font-size: 26px; }
+        .footer-brand p { margin-top: 14px; line-height: 1.7; font-size: 14px; color: rgba(255,255,255,0.5); }
+
+        .footer-col h4 { color: white; font-family: var(--font-heading); margin-bottom: 16px; font-size: 18px; font-weight: 700; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 9px; font-size: 14px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--rose-light); }
+
+        .emergency-bar {
+            text-align: center; padding: 18px;
+            background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+            border-radius: 14px; margin-bottom: 22px;
+        }
+
+        .emergency-bar .big-num { font-family: var(--font-mono); font-size: 32px; font-weight: 600; color: white; display: block; }
+        .emergency-bar span { color: rgba(255,255,255,0.8); font-size: 13px; }
+
+        .footer-bottom {
+            max-width: 1200px; margin: 24px auto 0;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13px; color: rgba(255,255,255,0.35);
+        }
+
+        .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 11px 24px; border-radius: 12px;
+            font-family: var(--font-body); font-weight: 700; font-size: 15px;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.22s; letter-spacing: 0.2px;
+        }
+
+        .btn-red, .btn-rose {
+            background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+            color: white; box-shadow: 0 4px 14px rgba(224,92,122,0.3);
+        }
+
+        .btn-red:hover, .btn-rose:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,92,122,0.45); }
+
+        .btn-sage { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); color: white; box-shadow: 0 4px 14px rgba(107,170,142,0.3); }
+        .btn-sage:hover { transform: translateY(-2px); }
+
+        .btn-dark { background: var(--ink); color: white; }
+        .btn-dark:hover { background: var(--ink-soft); transform: translateY(-1px); }
+
+        .btn-outline { background: transparent; color: var(--rose); border: 2px solid var(--rose); }
+        .btn-outline:hover { background: var(--rose); color: white; }
+
+        .btn-green { background: var(--sage); color: white; }
+        .btn-green:hover { background: var(--sage-dark); }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 38px; font-weight: 800;
+            line-height: 1.18; color: var(--ink); letter-spacing: -0.5px;
+        }
+
+        .section-title span { color: var(--rose); }
+        .section-title .sage { color: var(--sage); }
+
+        .section-sub { font-size: 17px; color: var(--gray); line-height: 1.75; margin-top: 12px; font-weight: 400; }
+
+        .card {
+            background: white; border-radius: 18px; padding: 28px;
+            box-shadow: var(--shadow-soft); border: 1px solid rgba(139,126,200,0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(44,36,56,0.12); }
+
+        .page-wrap { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block; font-weight: 700; font-size: 12px;
+            margin-bottom: 7px; color: var(--ink-soft);
+            text-transform: uppercase; letter-spacing: 0.7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; padding: 12px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-family: var(--font-body); font-size: 15px;
+            background: var(--cream); color: var(--ink);
+            transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--rose-light);
+            box-shadow: 0 0 0 3px rgba(224,92,122,0.1);
+            background: white;
+        }
+
+        .tag { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+        .tag-red, .tag-rose { background: var(--rose-mist); color: var(--rose-dark); }
+        .tag-green, .tag-sage { background: var(--sage-mist); color: var(--sage-dark); }
+        .tag-gold { background: rgba(201,148,58,0.1); color: var(--gold); }
+        .tag-lav  { background: var(--lav-mist); color: var(--lavender); }
+
+        /* ── Sign-In Button (distinct) ── */
+        .btn-signin {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 20px; border-radius: 10px;
+            background: white;
+            color: var(--ink); font-weight: 700; font-size: 14px;
+            text-decoration: none;
+            border: 2px solid var(--light-gray);
+            box-shadow: 0 2px 8px rgba(44,36,56,0.08);
+            transition: all 0.22s;
+            margin-left: 6px;
+        }
+        .btn-signin:hover {
+            border-color: var(--rose-light);
+            color: var(--rose);
+            box-shadow: 0 4px 16px rgba(224,92,122,0.18);
+            transform: translateY(-1px);
+        }
+
+        /* ── Logged-in user pill ── */
+        .nav-user-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--lav-mist);
+            border: 1.5px solid rgba(139,126,200,0.25);
+            border-radius: 24px; padding: 5px 14px 5px 5px;
+            margin-left: 6px;
+        }
+        .nav-user-avatar {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            color: white; font-weight: 800; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-user-name { font-weight: 700; font-size: 14px; color: var(--ink); }
+        .nav-user-logout {
+            font-size: 12px; color: var(--gray); text-decoration: none;
+            padding: 2px 8px; border-radius: 6px;
+            background: rgba(44,36,56,0.06);
+            transition: all 0.2s; font-weight: 600;
+        }
+        .nav-user-logout:hover { background: var(--rose-mist); color: var(--rose); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .section-title { font-size: 30px; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="/" class="logo">
+            <div class="logo-icon">🏥</div>
+            <span class="logo-text">Med<span>Core</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/shop">Shop</a>
+            <a href="/contact">Contact</a>
+            <a href="/emergency" class="btn btn-rose nav-emergency">🚨 Emergency</a>
+            <br>
+            <a href="/cart" class="btn btn-dark nav-cart" style="position:relative;padding:8px 16px;">
+                🛒 Cart
+                <span class="cart-badge" id="cart-badge">{{ session.get('cart_count', 0) }}</span>
+            </a>
+            {% if user %}
+                <div class="nav-user-pill">
+                    <span class="nav-user-avatar">{{ user.name[0].upper() }}</span>
+                    <span class="nav-user-name">{{ user.name.split()[0] }}</span>
+                    <a href="/logout" class="nav-user-logout">Sign out</a>
+                </div>
+            {% else %}
+                <a href="/login" class="btn-signin">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Sign In
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+</div>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="logo-text">Med<span style="color:var(--rose-light)">Core</span> India</span>
+            <p>India's trusted emergency healthcare platform. Connecting patients to emergency services, quality medicines, and health products — fast, reliable, and compassionate.</p>
+            <div class="emergency-bar" style="margin-top:22px">
+                <strong class="big-num">📞 112</strong>
+                <span>National Emergency Helpline — Available 24/7</span>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/shop">Shop</a>
+            <a href="/emergency">Emergency</a>
+            <a href="/contact">Contact Us</a>
+        </div>
+        <div class="footer-col">
+            <h4>Emergency Numbers</h4>
+            <a href="tel:112">🆘 112 — National Emergency</a>
+            <a href="tel:108">🚑 108 — Ambulance</a>
+            <a href="tel:102">🤱 102 — Maternity</a>
+            <a href="tel:1075">☎️ 1075 — COVID Helpline</a>
+            <a href="tel:104">💊 104 — Medical Helpline</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="/contact">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Track Order</a>
+            <a href="#">Returns</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 MedCore India. All rights reserved. | Jai Hind</span>
+        <span>Made with ❤️ for India's Health</span>
+    </div>
+</footer>
+
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.flash').forEach(f => {
+            f.style.transition = 'opacity 0.5s';
+            f.style.opacity = '0';
+            setTimeout(() => f.remove(), 500);
+        });
+    }, 4000);
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
